@@ -1,0 +1,777 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Jet Pilot Services | 13,000+ Hours Experience</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        .gradient-text {
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hover-scale {
+            transition: transform 0.3s ease;
+        }
+        
+        .hover-scale:hover {
+            transform: scale(1.03);
+        }
+        
+        .active-nav {
+            color: #3b82f6;
+            border-bottom: 2px solid #3b82f6;
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #3b82f6;
+        }
+        
+        .timeline-item:after {
+            content: '';
+            position: absolute;
+            left: 4px;
+            top: 1.5rem;
+            bottom: -1rem;
+            width: 2px;
+            background: #374151;
+        }
+        
+        .timeline-item:last-child:after {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white min-h-screen">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-gray-900/95 backdrop-blur-sm z-50 border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="flex items-center">
+                            <i class="fas fa-plane text-blue-400 text-2xl"></i>
+                            <span class="ml-2 text-xl font-bold">EliteJetPilot</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="nav-link px-3 py-2 text-sm font-medium text-gray-300 hover:text-white hover:border-b-2 hover:border-gray-600 active-nav">Home</a>
+                        <a href="#about" class="nav-link px-3 py-2 text-sm font-medium text-gray-300 hover:text-white hover:border-b-2 hover:border-gray-600">About</a>
+                        <a href="#services" class="nav-link px-3 py-2 text-sm font-medium text-gray-300 hover:text-white hover:border-b-2 hover:border-gray-600">Services</a>
+                        <a href="#experience" class="nav-link px-3 py-2 text-sm font-medium text-gray-300 hover:text-white hover:border-b-2 hover:border-gray-600">Experience</a>
+                        <a href="#contact" class="nav-link px-3 py-2 text-sm font-medium text-gray-300 hover:text-white hover:border-b-2 hover:border-gray-600">Contact</a>
+                        <button onclick="showRegisterModal()" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-200 flex items-center">
+                            <i class="fas fa-user-plus mr-1"></i>
+                            Register
+                        </button>
+                    </div>
+                </div>
+
+                <div class="md:hidden">
+                    <button onclick="toggleMenu()" class="text-gray-300 hover:text-white">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-800 border-t border-gray-700">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block px-3 py-2 text-base font-medium text-blue-400">Home</a>
+                <a href="#about" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-white">About</a>
+                <a href="#services" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-white">Services</a>
+                <a href="#experience" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-white">Experience</a>
+                <a href="#contact" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-white">Contact</a>
+                <button onclick="showRegisterModal(); toggleMenu()" class="mt-2 w-full text-left bg-blue-600 hover:bg-blue-700 px-3 py-2 rounded-lg text-sm font-medium flex items-center">
+                    <i class="fas fa-user-plus mr-1"></i>
+                    Register
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-16 min-h-screen flex items-center bg-gradient-to-br from-gray-900 via-blue-900/20 to-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <div class="space-y-4">
+                        <h1 class="text-5xl lg:text-6xl font-bold leading-tight">
+                            Professional <span class="gradient-text">Jet Pilot</span> Services
+                        </h1>
+                        <p class="text-xl text-gray-300 leading-relaxed">
+                            13,000+ hours of elite flight experience offering premium charter services 
+                            for jet owners and operators. Air ambulance, Learjet, and turbo-prop specialist.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button onclick="showBookingModal()" class="bg-blue-600 hover:bg-blue-700 px-8 py-4 rounded-lg text-lg font-semibold transition-all duration-200 transform hover:scale-105 flex items-center justify-center hover-scale">
+                            <i class="fas fa-calendar-alt mr-2"></i>
+                            Schedule a Flight
+                        </button>
+                        <button onclick="scrollToSection('experience')" class="border-2 border-gray-600 hover:border-blue-400 px-8 py-4 rounded-lg text-lg font-semibold transition-all duration-200 flex items-center justify-center hover-scale">
+                            <i class="fas fa-briefcase mr-2"></i>
+                            View Experience
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-8 pt-8">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-blue-400">13,000+</div>
+                            <div class="text-gray-400 text-sm">Flight Hours</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-blue-400">15+</div>
+                            <div class="text-gray-400 text-sm">Years Experience</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-blue-400">500+</div>
+                            <div class="text-gray-400 text-sm">Successful Flights</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative floating">
+                    <div class="relative z-10">
+                        <img src="https://placehold.co/600x400/1e293b/60a5fa?text=Professional+Pilot" alt="Professional Jet Pilot" class="rounded-2xl shadow-2xl">
+                    </div>
+                    <div class="absolute inset-0 bg-blue-600/20 rounded-2xl transform rotate-6"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">About Me</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Dedicated aviation professional with over 13,000 flight hours specializing in 
+                    charter operations, air ambulance services, and corporate jet management.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <p class="text-lg text-gray-300 leading-relaxed">
+                        As a highly experienced jet pilot with more than 13,000 flight hours, I bring 
+                        unparalleled expertise to charter operations. My background includes extensive 
+                        experience with Learjets, turbo-prop aircraft, and specialized air ambulance 
+                        missions requiring the highest standards of precision and care.
+                    </p>
+                    <p class="text-lg text-gray-300 leading-relaxed">
+                        I specialize in providing comprehensive flight management services for jet 
+                        owners, ensuring maximum aircraft utilization, optimal scheduling, and 
+                        uncompromising safety standards. My focus is on delivering exceptional service 
+                        while maintaining the highest operational efficiency.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6 pt-6">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-green-400"></i>
+                            <span class="text-gray-300">FAA Certified</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-green-400"></i>
+                            <span class="text-gray-300">Background Checked</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-green-400"></i>
+                            <span class="text-gray-300">First Aid Certified</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-green-400"></i>
+                            <span class="text-gray-300">24/7 Availability</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="bg-gray-700/50 p-6 rounded-xl">
+                        <div class="text-2xl font-bold text-blue-400">4,200 hrs</div>
+                        <div class="text-gray-300 text-sm">Learjet Experience</div>
+                    </div>
+                    <div class="bg-gray-700/50 p-6 rounded-xl">
+                        <div class="text-2xl font-bold text-blue-400">3,500 hrs</div>
+                        <div class="text-gray-300 text-sm">Air Ambulance</div>
+                    </div>
+                    <div class="bg-gray-700/50 p-6 rounded-xl">
+                        <div class="text-2xl font-bold text-blue-400">2,800 hrs</div>
+                        <div class="text-gray-300 text-sm">Turbo-Prop</div>
+                    </div>
+                    <div class="bg-gray-700/50 p-6 rounded-xl">
+                        <div class="text-2xl font-bold text-blue-400">1,500 hrs</div>
+                        <div class="text-gray-300 text-sm">International</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Professional Services</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Comprehensive flight management solutions for jet charter owners and operators
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-gray-800/50 p-8 rounded-xl hover:bg-gray-800 transition-all duration-300 hover-scale">
+                    <div class="text-blue-400 mb-4">
+                        <i class="fas fa-plane text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Charter Flight Management</h3>
+                    <p class="text-gray-300 leading-relaxed">Complete flight operations management from dispatch to landing</p>
+                </div>
+                <div class="bg-gray-800/50 p-8 rounded-xl hover:bg-gray-800 transition-all duration-300 hover-scale">
+                    <div class="text-blue-400 mb-4">
+                        <i class="fas fa-calendar-alt text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Flight Scheduling</h3>
+                    <p class="text-gray-300 leading-relaxed">Optimized scheduling with maximum aircraft utilization</p>
+                </div>
+                <div class="bg-gray-800/50 p-8 rounded-xl hover:bg-gray-800 transition-all duration-300 hover-scale">
+                    <div class="text-blue-400 mb-4">
+                        <i class="fas fa-users text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Crew Coordination</h3>
+                    <p class="text-gray-300 leading-relaxed">Professional crew management and training oversight</p>
+                </div>
+                <div class="bg-gray-800/50 p-8 rounded-xl hover:bg-gray-800 transition-all duration-300 hover-scale">
+                    <div class="text-blue-400 mb-4">
+                        <i class="fas fa-shield-alt text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Safety Compliance</h3>
+                    <p class="text-gray-300 leading-relaxed">Strict adherence to all aviation safety regulations</p>
+                </div>
+            </div>
+
+            <div class="mt-16 bg-gradient-to-r from-blue-900/30 to-purple-900/30 p-8 rounded-2xl border border-gray-700">
+                <div class="text-center">
+                    <h3 class="text-2xl font-bold mb-4">Premium Charter Management</h3>
+                    <p class="text-gray-300 mb-6 max-w-3xl mx-auto">
+                        I offer complete operational management for your jet, including crew scheduling, 
+                        maintenance coordination, flight planning, and regulatory compliance. Maximize 
+                        your aircraft's utilization while ensuring the highest safety standards.
+                    </p>
+                    <button onclick="showBookingModal()" class="bg-blue-600 hover:bg-blue-700 px-8 py-3 rounded-lg font-semibold transition-all duration-200 hover-scale">
+                        Schedule Management Consultation
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 bg-gray-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Flight Experience</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    13,000+ hours of diverse flight operations with specialized expertise
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-gray-800/50 p-8 rounded-xl border border-gray-700">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-2xl font-semibold">Air Ambulance Operations</h3>
+                        <div class="text-right">
+                            <div class="text-2xl font-bold text-blue-400">3,500+</div>
+                            <div class="text-sm text-gray-400">Flight Hours</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed">Critical medical transport missions with specialized patient care coordination</p>
+                    <div class="flex mt-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                </div>
+                <div class="bg-gray-800/50 p-8 rounded-xl border border-gray-700">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-2xl font-semibold">Learjet Fleet</h3>
+                        <div class="text-right">
+                            <div class="text-2xl font-bold text-blue-400">4,200+</div>
+                            <div class="text-sm text-gray-400">Flight Hours</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed">Extensive experience with Learjet 45, 60, and 75 models in various operational conditions</p>
+                    <div class="flex mt-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                </div>
+                <div class="bg-gray-800/50 p-8 rounded-xl border border-gray-700">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-2xl font-semibold">Turbo Prop Aircraft</h3>
+                        <div class="text-right">
+                            <div class="text-2xl font-bold text-blue-400">2,800+</div>
+                            <div class="text-sm text-gray-400">Flight Hours</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed">Operations with King Air, Pilatus PC-12, and similar high-performance turboprops</p>
+                    <div class="flex mt-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star-half-alt text-yellow-400"></i>
+                    </div>
+                </div>
+                <div class="bg-gray-800/50 p-8 rounded-xl border border-gray-700">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-2xl font-semibold">International Charter</h3>
+                        <div class="text-right">
+                            <div class="text-2xl font-bold text-blue-400">1,500+</div>
+                            <div class="text-sm text-gray-400">Flight Hours</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed">Cross-border operations with complex clearance and navigation requirements</p>
+                    <div class="flex mt-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-16 bg-gray-800/50 p-8 rounded-2xl">
+                <h3 class="text-2xl font-bold mb-6 text-center">Aircraft Expertise</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <div class="text-center p-4 bg-gray-700/50 rounded-lg">Learjet 45</div>
+                    <div class="text-center p-4 bg-gray-700/50 rounded-lg">Learjet 60</div>
+                    <div class="text-center p-4 bg-gray-700/50 rounded-lg">Learjet 75</div>
+                    <div class="text-center p-4 bg-gray-700/50 rounded-lg">King Air 350</div>
+                    <div class="text-center p-4 bg-gray-700/50 rounded-lg">Pilatus PC-12</div>
+                    <div class="text-center p-4 bg-gray-700/50 rounded-lg">Cessna Citation</div>
+                    <div class="text-center p-4 bg-gray-700/50 rounded-lg">Gulfstream G150</div>
+                    <div class="text-center p-4 bg-gray-700/50 rounded-lg">Embraer Phenom</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Get In Touch</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Ready to optimize your jet charter operations? Contact me to discuss your needs.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="space-y-8">
+                    <div class="bg-gray-800/50 p-8 rounded-xl">
+                        <h3 class="text-2xl font-semibold mb-6">Contact Information</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-4">
+                                <i class="fas fa-phone text-blue-400"></i>
+                                <span class="text-gray-300">(555) 123-4567</span>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <i class="fas fa-envelope text-blue-400"></i>
+                                <span class="text-gray-300">pilot@elitejetpilot.com</span>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <i class="fas fa-map-marker-alt text-blue-400"></i>
+                                <span class="text-gray-300">Based at Major International Airports</span>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <i class="fas fa-clock text-blue-400"></i>
+                                <span class="text-gray-300">24/7 Availability for Charter Operations</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-blue-900/30 to-purple-900/30 p-8 rounded-xl">
+                        <h3 class="text-xl font-semibold mb-4">Professional Certifications</h3>
+                        <div class="grid grid-cols-2 gap-4 text-sm">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-check-circle text-green-400"></i>
+                                <span>ATP Certificate</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-check-circle text-green-400"></i>
+                                <span>Instrument Rating</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-check-circle text-green-400"></i>
+                                <span>Type Ratings</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-check-circle text-green-400"></i>
+                                <span>Medical Certificate</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800/50 p-8 rounded-xl">
+                    <h3 class="text-2xl font-semibold mb-6">Send a Message</h3>
+                    <form id="contactForm" class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Name</label>
+                            <input type="text" id="contactName" required class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Email</label>
+                            <input type="email" id="contactEmail" required class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Phone</label>
+                            <input type="tel" id="contactPhone" required class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Service Interest</label>
+                            <select id="contactService" required class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                <option value="">Select a service</option>
+                                <option value="charter">Charter Flight Management</option>
+                                <option value="scheduling">Flight Scheduling</option>
+                                <option value="crew">Crew Coordination</option>
+                                <option value="safety">Safety Compliance</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Message</label>
+                            <textarea id="contactMessage" rows="4" required class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Tell me about your charter needs..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 px-6 py-3 rounded-lg font-semibold transition-all duration-200">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="flex items-center justify-center mb-4">
+                    <i class="fas fa-plane text-blue-400 text-2xl"></i>
+                    <span class="ml-2 text-xl font-bold">EliteJetPilot</span>
+                </div>
+                <p class="text-gray-400 mb-4">
+                    Professional Jet Pilot Services | 13,000+ Hours Experience
+                </p>
+                <div class="flex justify-center space-x-6 text-sm text-gray-500">
+                    <span>FAA Certified</span>
+                    <span>•</span>
+                    <span>Background Checked</span>
+                    <span>•</span>
+                    <span>24/7 Availability</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4 hidden">
+        <div class="bg-gray-800 rounded-2xl max-w-md w-full p-8">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold">Schedule a Flight</h3>
+                <button onclick="hideBookingModal()" class="text-gray-400 hover:text-white">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+            <form id="bookingForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium mb-2">Departure</label>
+                    <input type="text" id="bookingDeparture" required class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="e.g., JFK">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">Destination</label>
+                    <input type="text" id="bookingDestination" required class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="e.g., LAX">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">Date</label>
+                    <input type="date" id="bookingDate" required class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">Passengers</label>
+                    <input type="number" id="bookingPassengers" min="1" max="10" required class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">Aircraft Type</label>
+                    <select id="bookingAircraft" required class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <option value="">Select aircraft</option>
+                        <option value="learjet">Learjet</option>
+                        <option value="turboprop">Turbo-Prop</option>
+                        <option value="ambulance">Air Ambulance</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 px-6 py-3 rounded-lg font-semibold transition-all duration-200">
+                    Submit Booking Request
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4 hidden">
+        <div class="bg-gray-800 rounded-2xl max-w-md w-full p-8">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold">Register as Client</h3>
+                <button onclick="hideRegisterModal()" class="text-gray-400 hover:text-white">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+            <form id="registerForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium mb-2">Company Name</label>
+                    <input type="text" id="companyName" required class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">Contact Name</label>
+                    <input type="text" id="contactNameReg" required class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">Email</label>
+                    <input type="email" id="contactEmailReg" required class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">Phone</label>
+                    <input type="tel" id="contactPhoneReg" required class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">Aircraft Fleet</label>
+                    <select id="fleetSize" required class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <option value="">Select fleet size</option>
+                        <option value="1-2">1-2 Aircraft</option>
+                        <option value="3-5">3-5 Aircraft</option>
+                        <option value="6+">6+ Aircraft</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 px-6 py-3 rounded-lg font-semibold transition-all duration-200 flex items-center justify-center">
+                    <i class="fas fa-user-plus mr-2"></i>
+                    Complete Registration
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Mock database
+        const database = {
+            clients: [],
+            bookings: [],
+            contacts: []
+        };
+
+        // Navigation
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Modal functions
+        function showBookingModal() {
+            document.getElementById('bookingModal').classList.remove('hidden');
+        }
+
+        function hideBookingModal() {
+            document.getElementById('bookingModal').classList.add('hidden');
+        }
+
+        function showRegisterModal() {
+            document.getElementById('registerModal').classList.remove('hidden');
+        }
+
+        function hideRegisterModal() {
+            document.getElementById('registerModal').classList.add('hidden');
+        }
+
+        // Form submissions
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const contactData = {
+                id: Date.now(),
+                name: document.getElementById('contactName').value,
+                email: document.getElementById('contactEmail').value,
+                phone: document.getElementById('contactPhone').value,
+                service: document.getElementById('contactService').value,
+                message: document.getElementById('contactMessage').value,
+                date: new Date().toISOString()
+            };
+            
+            // Add to database
+            database.contacts.push(contactData);
+            console.log('Contact data saved:', contactData);
+            console.log('Current contacts:', database.contacts);
+            
+            // Show success message
+            Swal.fire({
+                icon: 'success',
+                title: 'Message Sent!',
+                text: 'Thank you for your message. We will contact you shortly.',
+                confirmButtonText: 'OK'
+            });
+            
+            // Reset form
+            this.reset();
+            hideBookingModal();
+        });
+
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const bookingData = {
+                id: Date.now(),
+                departure: document.getElementById('bookingDeparture').value,
+                destination: document.getElementById('bookingDestination').value,
+                date: document.getElementById('bookingDate').value,
+                passengers: document.getElementById('bookingPassengers').value,
+                aircraft: document.getElementById('bookingAircraft').value,
+                status: 'pending',
+                dateCreated: new Date().toISOString()
+            };
+            
+            // Add to database
+            database.bookings.push(bookingData);
+            console.log('Booking data saved:', bookingData);
+            console.log('Current bookings:', database.bookings);
+            
+            // Show success message
+            Swal.fire({
+                icon: 'success',
+                title: 'Booking Request Submitted!',
+                text: 'We will confirm your flight details shortly.',
+                confirmButtonText: 'OK'
+            });
+            
+            // Reset form
+            this.reset();
+            hideBookingModal();
+        });
+
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const clientData = {
+                id: Date.now(),
+                companyName: document.getElementById('companyName').value,
+                contactName: document.getElementById('contactNameReg').value,
+                email: document.getElementById('contactEmailReg').value,
+                phone: document.getElementById('contactPhoneReg').value,
+                fleetSize: document.getElementById('fleetSize').value,
+                status: 'active',
+                dateRegistered: new Date().toISOString()
+            };
+            
+            // Add to database
+            database.clients.push(clientData);
+            console.log('Client data saved:', clientData);
+            console.log('Current clients:', database.clients);
+            
+            // Show success message
+            Swal.fire({
+                icon: 'success',
+                title: 'Registration Successful!',
+                text: 'Welcome to our premium jet charter service.',
+                confirmButtonText: 'OK'
+            });
+            
+            // Reset form
+            this.reset();
+            hideRegisterModal();
+        });
+
+        // Navigation active state
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('section');
+            
+            window.addEventListener('scroll', function() {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (pageYOffset >= sectionTop - 100) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active-nav');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active-nav');
+                    }
+                });
+            });
+        });
+
+        // Close modals when clicking outside
+        window.addEventListener('click', function(e) {
+            const bookingModal = document.getElementById('bookingModal');
+            const registerModal = document.getElementById('registerModal');
+            
+            if (e.target === bookingModal) {
+                hideBookingModal();
+            }
+            if (e.target === registerModal) {
+                hideRegisterModal();
+            }
+        });
+    </script>
+</body>
+</html>
+```
